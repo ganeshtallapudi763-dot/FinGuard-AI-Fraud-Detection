@@ -1,0 +1,1327 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinGuard AI | Financial Security Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #172033;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #111c35;
+    color: white;
+    padding: 25px 16px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #38bdf8;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: white;
+}
+
+.sidebar h4 {
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 20px 10px 10px;
+    letter-spacing: 1px;
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 28px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+.user {
+    background: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.card h2 {
+    margin-top: 13px;
+    font-size: 26px;
+}
+
+.blue { color: #2563eb; }
+.green { color: #16a34a; }
+.red { color: #dc2626; }
+.orange { color: #ea580c; }
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 18px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-top: 7px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb;
+}
+
+.btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px 3px 5px 0;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-red {
+    background: #dc2626;
+}
+
+.btn-green {
+    background: #16a34a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 600px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #eff6ff;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.medium {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.result {
+    background: #eff6ff;
+    padding: 17px;
+    border-radius: 9px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.alert {
+    padding: 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #dc2626;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    border-left-color: #16a34a;
+}
+
+.chart-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.chat-box {
+    height: 320px;
+    overflow-y: auto;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #dbeafe;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.bot {
+    background: #dcfce7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar button {
+        width: auto;
+        display: inline-block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">🛡️ FinGuard <span>AI</span></div>
+
+    <h4>MAIN MENU</h4>
+
+    <button class="nav-btn active" onclick="navigate('dashboard',this)">
+        📊 Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="navigate('transactions',this)">
+        💳 Transactions
+    </button>
+
+    <button class="nav-btn" onclick="navigate('detection',this)">
+        🔍 Fraud Detection
+    </button>
+
+    <button class="nav-btn" onclick="navigate('history',this)">
+        📁 Transaction History
+    </button>
+
+    <h4>ANALYSIS</h4>
+
+    <button class="nav-btn" onclick="navigate('alerts',this)">
+        🚨 Fraud Alerts
+    </button>
+
+    <button class="nav-btn" onclick="navigate('analytics',this)">
+        📈 Analytics
+    </button>
+
+    <h4>INTELLIGENCE</h4>
+
+    <button class="nav-btn" onclick="navigate('assistant',this)">
+        🤖 AI Assistant
+    </button>
+
+    <button class="nav-btn" onclick="navigate('about',this)">
+        ℹ️ About Project
+    </button>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header>
+    <h1 id="pageTitle">Financial Dashboard</h1>
+    <div class="user">👤 Administrator</div>
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section active">
+
+    <div class="welcome">
+        <h2>Welcome to FinGuard AI! 🛡️</h2>
+        <p>Intelligent financial transaction monitoring and suspicious activity analysis.</p>
+        <p style="margin-top:12px;font-size:12px;">
+            Educational demonstration using synthetic transactions.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Transactions</p>
+            <h2 class="blue" id="totalTransactions">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Transaction Value</p>
+            <h2 class="green" id="totalAmount">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Suspicious Transactions</p>
+            <h2 class="red" id="fraudTransactions">0</h2>
+        </div>
+
+        <div class="card">
+            <p>High Risk Transactions</p>
+            <h2 class="orange" id="highRisk">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Recent Transactions</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="section">
+
+    <div class="panel">
+
+        <h2>💳 Add Financial Transaction</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Sender Name</label>
+                <input type="text" id="sender" placeholder="Enter sender name">
+            </div>
+
+            <div>
+                <label>Receiver Name</label>
+                <input type="text" id="receiver" placeholder="Enter receiver name">
+            </div>
+
+            <div>
+                <label>Transaction Amount (₹)</label>
+                <input type="number" id="amount" placeholder="Enter amount" min="1" step="0.01">
+            </div>
+
+            <div>
+                <label>Transaction Type</label>
+                <select id="type">
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                    <option>Card Payment</option>
+                    <option>Online Payment</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Transaction Location</label>
+                <input type="text" id="location" placeholder="Enter location">
+            </div>
+
+            <div>
+                <label>Transaction Time</label>
+                <input type="time" id="time">
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="addTransaction()">
+            + Add Transaction
+        </button>
+
+        <div id="transactionResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- FRAUD DETECTION -->
+
+<section id="detection" class="section">
+
+    <div class="panel">
+
+        <h2>🔍 Fraud Risk Detection Engine</h2>
+
+        <p>
+            Analyse transaction details using illustrative risk rules.
+        </p>
+
+        <div class="result" id="detectionResult">
+            Select a transaction from the transaction history to inspect its risk assessment.
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Amount</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="detectionTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HISTORY -->
+
+<section id="history" class="section">
+
+    <div class="panel">
+
+        <h2>📁 Transaction History</h2>
+
+        <input type="text" id="search" placeholder="Search by ID, sender or receiver..." oninput="renderHistory()">
+
+        <select id="filter" onchange="renderHistory()">
+            <option value="All">All Transactions</option>
+            <option value="Low">Low Risk</option>
+            <option value="Medium">Medium Risk</option>
+            <option value="High">High Risk</option>
+        </select>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Sender</th>
+                        <th>Receiver</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Risk</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ALERTS -->
+
+<section id="alerts" class="section">
+
+    <div class="panel">
+
+        <h2>🚨 Suspicious Activity Alerts</h2>
+
+        <div id="alertContainer"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYTICS -->
+
+<section id="analytics" class="section">
+
+    <div class="panel">
+
+        <h2>📈 Financial Analytics</h2>
+
+        <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Transaction Amount Distribution</h2>
+
+        <div class="chart-container">
+            <canvas id="amountChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI ASSISTANT -->
+
+<section id="assistant" class="section">
+
+    <div class="panel">
+
+        <h2>🤖 FinGuard AI Assistant</h2>
+
+        <p>Ask questions about transaction security and fraud awareness.</p>
+
+        <div class="chat-box" id="chatBox">
+
+            <div class="message bot">
+                Hello! I am FinGuard Assistant. I can help you understand suspicious transactions and financial security concepts.
+            </div>
+
+        </div>
+
+        <input type="text" id="chatInput" placeholder="Ask something about financial security...">
+
+        <button class="btn" onclick="sendMessage()">Send Message</button>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section">
+
+    <div class="panel">
+
+        <h2>About FinGuard AI</h2>
+
+        <p>
+            FinGuard AI is an educational financial transaction monitoring
+            and fraud-risk assessment project.
+        </p>
+
+        <br>
+
+        <h3>Technologies</h3>
+
+        <p>HTML5, CSS3, JavaScript, Chart.js and Browser Local Storage.</p>
+
+        <br>
+
+        <h3>Detection Method</h3>
+
+        <p>
+            The current prototype uses transparent illustrative rules to
+            calculate transaction risk scores. It does not connect to banks
+            or verify actual fraud.
+        </p>
+
+        <br>
+
+        <h3>Project Objective</h3>
+
+        <p>
+            Demonstrate financial data analysis, transaction monitoring,
+            risk scoring and interactive dashboard development.
+        </p>
+
+        <br>
+
+        <div class="alert">
+            This project is for educational purposes only. Do not use it
+            to approve, reject or investigate real financial transactions.
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 FinGuard AI | Intelligent Financial Security Platform
+</footer>
+
+</main>
+
+
+<script>
+
+// LOAD DATA
+
+let transactions = JSON.parse(
+    localStorage.getItem("finGuardTransactions") || "[]"
+);
+
+let riskChart = null;
+let amountChart = null;
+
+
+// NAVIGATION
+
+function navigate(id, button) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("pageTitle").innerText =
+        button.innerText.trim().substring(2);
+
+    if (id === "analytics") renderCharts();
+
+    if (id === "alerts") renderAlerts();
+
+}
+
+
+// RISK DETECTION
+
+function calculateRisk(amount, time, location, sender, receiver) {
+
+    let score = 0;
+    let reasons = [];
+
+    if (amount >= 100000) {
+        score += 40;
+        reasons.push("Amount exceeds ₹1,00,000.");
+    }
+    else if (amount >= 50000) {
+        score += 25;
+        reasons.push("High transaction amount.");
+    }
+    else if (amount >= 20000) {
+        score += 10;
+        reasons.push("Moderately high transaction amount.");
+    }
+
+    if (time >= "00:00" && time < "05:00") {
+        score += 20;
+        reasons.push("Transaction occurred during unusual hours.");
+    }
+
+    if (/unknown|foreign|unusual/i.test(location)) {
+        score += 25;
+        reasons.push("Unusual location indicator entered.");
+    }
+
+    if (sender.toLowerCase() === receiver.toLowerCase()) {
+        score += 10;
+        reasons.push("Sender and receiver names are identical.");
+    }
+
+    score = Math.min(score, 100);
+
+    let level = score <= 30 ? "Low" :
+                score <= 60 ? "Medium" : "High";
+
+    if (reasons.length === 0) {
+        reasons.push("No suspicious indicators were identified by the demo rules.");
+    }
+
+    return {score, level, reasons};
+
+}
+
+
+// ADD TRANSACTION
+
+function addTransaction() {
+
+    let sender = document.getElementById("sender").value.trim();
+    let receiver = document.getElementById("receiver").value.trim();
+
+    let amount = Number(document.getElementById("amount").value);
+
+    let type = document.getElementById("type").value;
+
+    let location = document.getElementById("location").value.trim();
+
+    let time = document.getElementById("time").value;
+
+    if (!sender || !receiver || !location || !time ||
+        !Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter valid details in all fields.");
+        return;
+
+    }
+
+    let risk = calculateRisk(
+        amount, time, location, sender, receiver
+    );
+
+    let transaction = {
+
+        id: "TXN" + Date.now(),
+
+        sender,
+        receiver,
+        amount,
+        type,
+        location,
+        time,
+
+        score: risk.score,
+        level: risk.level,
+        reasons: risk.reasons,
+
+        date: new Date().toLocaleDateString()
+
+    };
+
+    transactions.unshift(transaction);
+
+    saveData();
+
+    document.getElementById("transactionResult").innerHTML =
+        `<div class="result">
+        <h3>Transaction Added Successfully!</h3>
+        <p>Transaction ID: ${transaction.id}</p>
+        <p>Risk Score: <b>${risk.score}/100</b></p>
+        <p>Risk Level: <b>${risk.level}</b></p>
+        </div>`;
+
+    document.getElementById("sender").value = "";
+    document.getElementById("receiver").value = "";
+    document.getElementById("amount").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("time").value = "";
+
+    updateDashboard();
+
+    renderHistory();
+
+    renderDetection();
+
+}
+
+
+// SAVE DATA
+
+function saveData() {
+
+    localStorage.setItem(
+        "finGuardTransactions",
+        JSON.stringify(transactions)
+    );
+
+}
+
+
+// DASHBOARD
+
+function updateDashboard() {
+
+    let total = transactions.length;
+
+    let totalAmount = transactions.reduce(
+        (sum, t) => sum + t.amount, 0
+    );
+
+    let suspicious = transactions.filter(
+        t => t.level !== "Low"
+    ).length;
+
+    let high = transactions.filter(
+        t => t.level === "High"
+    ).length;
+
+    document.getElementById("totalTransactions").innerText = total;
+
+    document.getElementById("totalAmount").innerText =
+        "₹" + totalAmount.toLocaleString("en-IN");
+
+    document.getElementById("fraudTransactions").innerText = suspicious;
+
+    document.getElementById("highRisk").innerText = high;
+
+    let recent = document.getElementById("recentTable");
+
+    recent.innerHTML = "";
+
+    transactions.slice(0, 5).forEach(t => {
+
+        recent.innerHTML += `
+        <tr>
+            <td>${t.id}</td>
+            <td>₹${t.amount.toLocaleString("en-IN")}</td>
+            <td>${t.type}</td>
+            <td><span class="badge ${t.level.toLowerCase()}">${t.level}</span></td>
+        </tr>`;
+
+    });
+
+    if (total === 0) {
+        recent.innerHTML =
+            '<tr><td colspan="4" class="empty">No transactions available.</td></tr>';
+    }
+
+}
+
+
+// HISTORY
+
+function renderHistory() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let filter = document.getElementById("filter").value;
+
+    let table = document.getElementById("historyTable");
+
+    table.innerHTML = "";
+
+    let filtered = transactions.filter(t => {
+
+        let matchesSearch =
+            t.id.toLowerCase().includes(search) ||
+            t.sender.toLowerCase().includes(search) ||
+            t.receiver.toLowerCase().includes(search);
+
+        let matchesFilter =
+            filter === "All" || t.level === filter;
+
+        return matchesSearch && matchesFilter;
+
+    });
+
+    if (!filtered.length) {
+
+        table.innerHTML =
+            '<tr><td colspan="7" class="empty">No matching transactions found.</td></tr>';
+
+        return;
+
+    }
+
+    filtered.forEach(t => {
+
+        let row = document.createElement("tr");
+
+        let values = [
+            t.id,
+            t.sender,
+            t.receiver,
+            "₹" + t.amount.toLocaleString("en-IN"),
+            t.type
+        ];
+
+        values.forEach(value => {
+
+            let cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        let riskCell = document.createElement("td");
+
+        let badge = document.createElement("span");
+
+        badge.className = "badge " + t.level.toLowerCase();
+
+        badge.textContent = t.level;
+
+        riskCell.appendChild(badge);
+
+        row.appendChild(riskCell);
+
+        let action = document.createElement("td");
+
+        let button = document.createElement("button");
+
+        button.className = "btn btn-red";
+
+        button.textContent = "Delete";
+
+        button.onclick = () => {
+
+            if (!confirm("Delete this transaction?")) return;
+
+            transactions = transactions.filter(
+                item => item.id !== t.id
+            );
+
+            saveData();
+
+            renderHistory();
+
+            renderDetection();
+
+            updateDashboard();
+
+        };
+
+        action.appendChild(button);
+
+        row.appendChild(action);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// FRAUD DETECTION
+
+function renderDetection() {
+
+    let table = document.getElementById("detectionTable");
+
+    table.innerHTML = "";
+
+    if (!transactions.length) {
+
+        table.innerHTML =
+            '<tr><td colspan="5" class="empty">No transactions available.</td></tr>';
+
+        return;
+
+    }
+
+    transactions.forEach(t => {
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+        <td>${t.id}</td>
+        <td>₹${t.amount.toLocaleString("en-IN")}</td>
+        <td>${t.score}/100</td>
+        <td><span class="badge ${t.level.toLowerCase()}">${t.level}</span></td>
+        `;
+
+        let action = document.createElement("td");
+
+        let button = document.createElement("button");
+
+        button.className = "btn";
+
+        button.textContent = "Analyse";
+
+        button.onclick = () => {
+
+            document.getElementById("detectionResult").innerHTML = `
+            <h3>Transaction Analysis</h3>
+            <p><b>ID:</b> ${t.id}</p>
+            <p><b>Risk Score:</b> ${t.score}/100</p>
+            <p><b>Risk Level:</b> ${t.level}</p>
+            <p><b>Indicators:</b></p>
+            ${t.reasons.map(r => "• " + r).join("<br>")}
+            <br><br>
+            <small>Rule-based demonstration only. This is not a verified fraud finding.</small>
+            `;
+
+        };
+
+        action.appendChild(button);
+
+        row.appendChild(action);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// ALERTS
+
+function renderAlerts() {
+
+    let container = document.getElementById("alertContainer");
+
+    container.innerHTML = "";
+
+    let suspicious = transactions.filter(
+        t => t.level !== "Low"
+    );
+
+    if (!suspicious.length) {
+
+        container.innerHTML =
+            '<div class="alert success">No suspicious indicators detected by the current demonstration rules.</div>';
+
+        return;
+
+    }
+
+    suspicious.forEach(t => {
+
+        let div = document.createElement("div");
+
+        div.className = "alert";
+
+        div.textContent =
+            `${t.id} | ₹${t.amount.toLocaleString("en-IN")} | ${t.level} risk | Score: ${t.score}/100`;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+// ANALYTICS
+
+function renderCharts() {
+
+    let low = transactions.filter(t => t.level === "Low").length;
+
+    let medium = transactions.filter(t => t.level === "Medium").length;
+
+    let high = transactions.filter(t => t.level === "High").length;
+
+    if (riskChart) riskChart.destroy();
+
+    if (amountChart) amountChart.destroy();
+
+    riskChart = new Chart(
+        document.getElementById("riskChart"),
+        {
+            type: "doughnut",
+
+            data: {
+                labels: ["Low Risk", "Medium Risk", "High Risk"],
+
+                datasets: [{
+                    data: [low, medium, high],
+                    backgroundColor: [
+                        "#16a34a",
+                        "#f59e0b",
+                        "#dc2626"
+                    ]
+                }]
+            },
+
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        }
+    );
+
+    let lowAmount = transactions
+        .filter(t => t.level === "Low")
+        .reduce((sum,t) => sum + t.amount,0);
+
+    let mediumAmount = transactions
+        .filter(t => t.level === "Medium")
+        .reduce((sum,t) => sum + t.amount,0);
+
+    let highAmount = transactions
+        .filter(t => t.level === "High")
+        .reduce((sum,t) => sum + t.amount,0);
+
+    amountChart = new Chart(
+        document.getElementById("amountChart"),
+        {
+            type: "bar",
+
+            data: {
+                labels: ["Low Risk", "Medium Risk", "High Risk"],
+
+                datasets: [{
+                    label: "Transaction Amount (₹)",
+
+                    data: [lowAmount, mediumAmount, highAmount],
+
+                    backgroundColor: [
+                        "#16a34a",
+                        "#f59e0b",
+                        "#dc2626"
+                    ]
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+    );
+
+}
+
+
+// AI ASSISTANT DEMO
+
+function sendMessage() {
+
+    let input = document.getElementById("chatInput");
+
+    let message = input.value.trim();
+
+    if (!message) return;
+
+    let chat = document.getElementById("chatBox");
+
+    let userMessage = document.createElement("div");
+
+    userMessage.className = "message";
+
+    userMessage.textContent = "You: " + message;
+
+    chat.appendChild(userMessage);
+
+    let q = message.toLowerCase();
+
+    let response =
+        "Financial security requires monitoring transaction behaviour, using strong authentication and reporting suspicious activities to your financial institution.";
+
+    if (q.includes("fraud")) {
+
+        response =
+            "Financial fraud may involve unauthorized transactions, impersonation, phishing or unusual account activity. Contact your bank through its official channels if you suspect fraud.";
+
+    }
+
+    else if (q.includes("upi")) {
+
+        response =
+            "Never share your UPI PIN or OTP. A UPI PIN is used to authorize payments, not to receive money. Verify payment requests before approving them.";
+
+    }
+
+    else if (q.includes("risk")) {
+
+        response =
+            "Transaction risk can be assessed using amount, transaction frequency, device patterns, location changes and historical behaviour. A risk score is only an indicator, not proof of fraud.";
+
+    }
+
+    else if (q.includes("password")) {
+
+        response =
+            "Use unique strong passwords, enable two-factor authentication and never share OTPs, passwords or banking credentials.";
+
+    }
+
+    else if (q.includes("transaction")) {
+
+        response =
+            "Review the sender, receiver, amount and transaction details. If a transaction appears unauthorized, contact your bank immediately.";
+
+    }
+
+    let botMessage = document.createElement("div");
+
+    botMessage.className = "message bot";
+
+    botMessage.textContent = "FinGuard Assistant: " + response;
+
+    chat.appendChild(botMessage);
+
+    input.value = "";
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+// INITIALIZATION
+
+updateDashboard();
+
+renderHistory();
+
+renderDetection();
+
+</script>
+
+</body>
+</html>
+```
